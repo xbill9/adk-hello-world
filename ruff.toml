@@ -1,0 +1,8 @@
+# Lint only; formatting is autopep8 (make format). Pinned here so a user-level
+# ruff config doesn't change what `make lint` reports.
+[lint]
+select = ["E4", "E7", "E9", "F"]
+
+[lint.per-file-ignores]
+# ADK discovers agents via `from . import agent` in the package __init__.
+"__init__.py" = ["F401"]

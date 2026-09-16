@@ -24,7 +24,7 @@ help:
 	@echo "  make webvm       Launch ADK Web UI bound to 0.0.0.0:8000"
 	@echo "  make api         Launch FastAPI server for adk_hello_world"
 	@echo "  make deploy      Deploy agent to Google Cloud Run"
-	@echo "  make lint        Check Python code syntax and styling"
+	@echo "  make lint        Lint Python code with ruff"
 	@echo "  make format      Format Python code using autopep8"
 	@echo "  make test        Run unit test suite"
 	@echo "  make clean       Clean temporary files and Python cache"
@@ -74,8 +74,8 @@ deploy:
 
 # Lint Python code
 lint:
-	@echo "Linting Python agent files..."
-	$(PYTHON) -m py_compile $(AGENT_DIR)/agent.py
+	@echo "Linting Python files with ruff..."
+	ruff check src/ tests/
 
 # Format Python code
 format:
